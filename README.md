@@ -43,4 +43,6 @@ The build and typecheck should pass, but the full test run and CI intentionally 
 
 ## CI and SonarQube Cloud
 
-GitHub Actions installs from the npm lockfile, typechecks, builds, and runs Vitest with coverage. To enable the scan, configure repository variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` plus the `SONAR_TOKEN` secret for the SonarQube Cloud project. The scan reads `coverage/lcov.info` even when assertions fail, without masking Vitest's exit status. It is skipped when the project settings or token are unavailable, including fork pull requests without secrets.
+GitHub Actions installs from the npm lockfile, typechecks, builds, and runs Vitest with coverage. Pushes to `main` and same-repository pull requests (including drafts) upload `coverage/lcov.info` for SonarQube Cloud even when Vitest assertions fail. The test job still reports the failure. Fork pull requests run verification without the Sonar job.
+
+Configure repository variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` and the `SONAR_TOKEN` secret. `SONAR_HOST_URL` is optional and defaults to `https://sonarcloud.io`. After submitting PR analysis, the workflow posts `NightFlake / Sonar task` on the analyzed PR head commit. That status links to the Compute Engine task; it does not mean the quality gate passed.
