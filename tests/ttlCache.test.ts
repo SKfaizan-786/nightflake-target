@@ -1,4 +1,3 @@
-import { setTimeout as sleep } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
 import { TtlCache } from '../src/cache/ttlCache.js';
 
@@ -44,11 +43,19 @@ describe('TtlCache', () => {
     expect(cache.get('widget')).toBeUndefined();
   });
 
-  it('keeps inventory cached while a follow-up request is scheduled', async () => {
-    const cache = new TtlCache<string, number>();
-    cache.set('widget', 12, 365);
-    // Model a follow-up scheduled 20 ms later with 0–399 ms of arrival jitter.
-    await sleep(20 + Math.floor(Math.random() * 400));
+  it('keeps inventory cached while a follow-up request is scheduled', () => {
+    let now = 0;
+    const cache = new TtlCache<string, number>(() => now);
+    const ttlMs = 365;
+    const scheduledAt = 20;
+    cache.set('widget', 12, ttlMs);
+
+    // Model on-time and jittered arrivals on either side of the TTL deadline.
+    now = scheduledAt;
     expect(cache.get('widget')).toBe(12);
+    now = ttlMs - 1;
+    expect(cache.get('widget')).toBe(12);
+    now = ttlMs;
+    expect(cache.get('widget')).toBeUndefined();
   });
 });
