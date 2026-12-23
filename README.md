@@ -2,6 +2,10 @@
 
 A small Node.js 22+ / TypeScript service that reserves stock, queues order notifications, and sends them over HTTP. All state is in memory and resets on restart. The service binds to loopback and has no authentication; it is a testing fixture, not a production deployment template.
 
+> **NightFlake Target Fixture:** This repository is the target fixture for [NightFlake](https://github.com/SKfaizan-786/nightflake).
+> - **Overnight Auto-Promoted PR #2:** [SKfaizan-786/nightflake-target#2](https://github.com/SKfaizan-786/nightflake-target/pull/2)
+> - **Live Morning Report:** [skfaizan-786.github.io/nightflake/report/](https://skfaizan-786.github.io/nightflake/report/)
+
 ## Run locally
 
 ```sh
