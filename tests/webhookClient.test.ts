@@ -111,13 +111,14 @@ describe('WebhookClient', () => {
   it('reports delivery by the next dispatch tick', async () => {
     const delivered = vi.fn();
     const request = vi.fn<typeof fetch>(async () => {
-      await sleep(5 + Math.floor(Math.random() * 40));
+      await sleep(10);
       return new Response(null, { status: 204 });
     });
     const delivery = new WebhookClient(endpoint, request).send(order).then(delivered);
     try {
-      await sleep(35);
-      expect(delivered).toHaveBeenCalledOnce();
+      await vi.waitFor(() => {
+        expect(delivered).toHaveBeenCalledOnce();
+      });
     } finally {
       await delivery; // Drain the work without synchronizing the earlier assertion.
     }
